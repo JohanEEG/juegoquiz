@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Enfermería Comunitaria y Familiar - Johan</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+        h1 { text-align: center; color: #2c3e50; }
+        .quiz-container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        .question { margin-bottom: 25px; display: none; }
+        .question.active { display: block; }
+        .question h3 { margin-bottom: 10px; color: #2980b9; }
+        label { display: block; margin: 8px 0; cursor: pointer; }
+        input[type="radio"] { margin-right: 10px; }
+        #result { margin-top: 30px; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: none; }
+        button { display: block; margin: 20px auto; padding: 12px 30px; background: #27ae60; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; }
+        button:hover { background: #219653; }
+        button:disabled { background: #bdc3c7; cursor: not-allowed; }
+        .correct { color: #27ae60; font-weight: bold; }
+        .incorrect { color: #e74c3c; }
+        #feedback { margin-top: 10px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Quiz de Enfermería Comunitaria y Familiar</h1>
+        <p style="text-align:center;">Responde cada pregunta correctamente para avanzar. ¡Éxitos en el repaso, Johan! 🩺</p>
+
+        <div id="quiz">
+            <!-- Las preguntas se generan dinámicamente en JS -->
+        </div>
+
+        <button id="submitBtn" onclick="checkAnswer()" disabled>Verificar y Avanzar</button>
+        <div id="feedback"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "¿Cómo define la OMS a la familia en términos de su estructura y convivencia?",
+                options: [
+                    { text: "Un sistema cerrado que no se ve afectado por el entorno social.", correct: false },
+                    { text: "Un grupo de personas unidas solo por lazos de sangre.", correct: false },
+                    { text: "Conjunto de personas bajo el mismo techo, con roles fijos, vínculos consanguíneos o no, y economía común.", correct: true }
+                ]
+            },
+            {
+                question: "Según el texto, ¿qué sucede con tu núcleo familiar cuando te independizas y abandonas tu hogar de origen?",
+                options: [
+                    { text: "El núcleo familiar original se disuelve automáticamente.", correct: false },
+                    { text: "Ya no formas parte de ese núcleo, sino que conformas uno nuevo propio.", correct: true },
+                    { text: "Sigues perteneciendo al mismo núcleo familiar de tus padres.", correct: false }
+                ]
+            },
+            {
+                question: "Virginia Satir (1980) describe a los padres como:",
+                options: [
+                    { text: "Los observadores del sistema.", correct: false },
+                    { text: "Los reguladores externos del sistema.", correct: false },
+                    { text: "Los arquitectos del sistema.", correct: true }
+                ]
+            },
+            {
+                question: "¿Por qué se dice que la familia es un 'sistema abierto'?",
+                options: [
+                    { text: "Porque no tiene límites ni jerarquías definidas.", correct: false },
+                    { text: "Porque permite la entrada de nuevos miembros constantemente.", correct: false },
+                    { text: "Porque puede verse afectada por acontecimientos externos y requiere adaptación al cambio.", correct: true }
+                ]
+            },
+            {
+                question: "¿Qué autor mencionó en 1989 que la familia moldea el carácter de un modo que ninguna otra fuerza social puede hacerlo?",
+                options: [
+                    { text: "Gabriel Smilkstein.", correct: false },
+                    { text: "Augusto Comte.", correct: false },
+                    { text: "Murray Bowen.", correct: true }
+                ]
+            },
+            {
+                question: "En la década de los 70's, ¿cuál era la edad de matrimonio permitida con aprobación de los padres?",
+                options: [
+                    { text: "A partir de los 18 años.", correct: false },
+                    { text: "A partir de los 12 años.", correct: false },
+                    { text: "A partir de los 15 años.", correct: true }
+                ]
+            },
+            {
+                question: "¿En qué década el promedio de hijos bajó a 3 y aumentó el número de divorcios por la independencia de la mujer?",
+                options: [
+                    { text: "90's.", correct: false },
+                    { text: "80's.", correct: false },
+                    { text: "70's.", correct: true }
+                ]
+            },
+            {
+                question: "¿Quién estableció en 1878 que la familia es la 'célula o unidad básica de la sociedad'?",
+                options: [
+                    { text: "Austin y Huberty.", correct: false },
+                    { text: "Virginia Satir.", correct: false },
+                    { text: "Augusto Comte.", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuál es el objetivo de la función de 'Reproductividad'?",
+                options: [
+                    { text: "Mantener el orden económico.", correct: false },
+                    { text: "Educar a los hijos.", correct: false },
+                    { text: "Preservar la especie mediante procreación y planeación.", correct: true }
+                ]
+            },
+            {
+                question: "La función de 'Socialización de los hijos' tiene como fin último:",
+                options: [
+                    { text: "Que los hijos ayuden en las tareas del hogar.", correct: false },
+                    { text: "Garantizar que los hijos cuiden a los padres en la vejez.", correct: false },
+                    { text: "Brindar herramientas para integrarse de forma saludable en la sociedad.", correct: true }
+                ]
+            },
+            {
+                question: "¿Qué sucede en el sistema familiar cuando se incumplen los roles asignados?",
+                options: [
+                    { text: "El sistema se vuelve más flexible.", correct: false },
+                    { text: "No ocurre ningún cambio significativo.", correct: false },
+                    { text: "El sistema se vuelve inestable.", correct: true }
+                ]
+            },
+            {
+                question: "El subsistema conyugal debe fijar límites para protegerse de:",
+                options: [
+                    { text: "La influencia de los hijos.", correct: false },
+                    { text: "La intervención del estado.", correct: false },
+                    { text: "Las influencias de los sistemas familiares de donde provienen (familias de origen).", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuál es la misión principal del subsistema parental?",
+                options: [
+                    { text: "Fomentar la competencia entre hermanos.", correct: false },
+                    { text: "Mantener el romance en la pareja.", correct: false },
+                    { text: "Establecimiento de autoridad, jerarquías y crianza.", correct: true }
+                ]
+            },
+            {
+                question: "¿Qué tipo de familia está formada por la fusión de varias familias biparentales tras un divorcio?",
+                options: [
+                    { text: "Familia de acogida.", correct: false },
+                    { text: "Familia extensa.", correct: false },
+                    { text: "Familia reconstituida o compuesta.", correct: true }
+                ]
+            },
+            {
+                question: "La familia de acogida se caracteriza por ser:",
+                options: [
+                    { text: "Permanente y definitiva.", correct: false },
+                    { text: "Exclusivamente para parientes consanguíneos.", correct: false },
+                    { text: "Temporal, para ofrecer un entorno seguro a menores en necesidad.", correct: true }
+                ]
+            },
+            {
+                question: "¿Qué etapa del ciclo vital inicia con el nacimiento del último miembro y termina cuando el primero abandona el hogar?",
+                options: [
+                    { text: "Extensión.", correct: false },
+                    { text: "Contracción.", correct: false },
+                    { text: "Completa extensión.", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuándo se considera que una familia es 'funcional'?",
+                options: [
+                    { text: "Cuando los padres tienen el control absoluto y rígido.", correct: false },
+                    { text: "Cuando no tienen ningún problema o conflicto.", correct: false },
+                    { text: "Cuando atienden las necesidades de todos por igual y mantienen equilibrio emocional ante el cambio.", correct: true }
+                ]
+            },
+            {
+                question: "¿Quién diseñó el instrumento APGAR familiar en 1978?",
+                options: [
+                    { text: "Murray Bowen.", correct: false },
+                    { text: "Virginia Satir.", correct: false },
+                    { text: "Gabriel Smilkstein.", correct: true }
+                ]
+            },
+            {
+                question: "En el APGAR de adultos, ¿qué puntaje indica una 'Disfunción Severa'?",
+                options: [
+                    { text: "13-16 puntos.", correct: false },
+                    { text: "12-10 puntos.", correct: false },
+                    { text: "Menor o igual a 9 puntos.", correct: true }
+                ]
+            },
+            {
+                question: "¿A partir de qué edad es válido aplicar el APGAR familiar para niños según Austin y Huberty?",
+                options: [
+                    { text: "12 años.", correct: false },
+                    { text: "5 años.", correct: false },
+                    { text: "8 años.", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuánto tiempo dura aproximadamente una visita domiciliar?",
+                options: [
+                    { text: "10-15 minutos.", correct: false },
+                    { text: "60-90 minutos.", correct: false },
+                    { text: "20-45 minutos.", correct: true }
+                ]
+            },
+            {
+                question: "¿Qué define a una visita domiciliar 'efectiva de primera vez en la vida'?",
+                options: [
+                    { text: "Es una visita donde no se encuentra a nadie en casa.", correct: false },
+                    { text: "Se realiza una vez al año a familias conocidas.", correct: false },
+                    { text: "Requiere crear una ficha familiar nueva y tarda hasta 45 min.", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuáles son los tres tipos de riesgos que se consideran para clasificar la prioridad de una familia?",
+                options: [
+                    { text: "Educativos, Recreativos y Nutricionales.", correct: false },
+                    { text: "Genéticos, Laborales y Religiosos.", correct: false },
+                    { text: "Biológicos, Ambientales y Socioeconómicos.", correct: true }
+                ]
+            },
+            {
+                question: "En la clasificación de prioridad, ¿qué puntaje define a una familia en 'Prioridad I'?",
+                options: [
+                    { text: "6 puntos.", correct: false },
+                    { text: "3 puntos.", correct: false },
+                    { text: "10 puntos.", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuál es la concentración de visitas anuales establecida para una familia clasificada en Prioridad II?",
+                options: [
+                    { text: "3 visitas anuales.", correct: false },
+                    { text: "1 visita anual.", correct: false },
+                    { text: "2 visitas anuales.", correct: true }
+                ]
+            },
+            {
+                question: "Para la apertura de una Ficha Familiar, ¿cuál es el requisito indispensable si varias personas viven bajo el mismo techo?",
+                options: [
+                    { text: "Que tengan un vínculo de consanguinidad legal.", correct: false },
+                    { text: "Que exista un jefe de hogar masculino.", correct: false },
+                    { text: "Que compartan la misma cocina.", correct: true }
+                ]
+            },
+            {
+                question: "Si una familia se traslada fuera del sector atendido por el EBAIS, ¿por cuánto tiempo se conserva su ficha en el archivo pasivo?",
+                options: [
+                    { text: "1 año.", correct: false },
+                    { text: "10 años.", correct: false },
+                    { text: "5 años.", correct: true }
+                ]
+            },
+            {
+                question: "¿Qué elemento distintivo se utiliza en la Ficha Familiar para identificar un establecimiento comercial?",
+                options: [
+                    { text: "Una ficha de color diferente.", correct: false },
+                    { text: "Sello rojo de 'No Familiar'.", correct: false },
+                    { text: "Tape amarillo en el registro.", correct: true }
+                ]
+            },
+            {
+                question: "¿Cuál es la función principal del Plan de Atención Familiar según lo expuesto?",
+                options: [
+                    { text: "Realizar un diagnóstico únicamente económico de la vivienda.", correct: false },
+                    { text: "Sustituir la atención médica hospitalaria por cuidados caseros.", correct: false },
+                    { text: "Identificar problemas, establecer acuerdos y dar seguimiento con la familia.", correct: true }
+                ]
+            },
+            {
+                question: "De acuerdo con el Comité de Expertos en Enfermería de la OMS, ¿en qué debe basarse la enfermería familiar?",
+                options: [
+                    { text: "En la transferencia de toda la responsabilidad al personal médico.", correct: false },
+                    { text: "En la atención exclusiva de los individuos que presentan síntomas.", correct: false },
+                    { text: "En la concepción de la familia como una unidad de salud.", correct: true }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        const quizDiv = document.getElementById('quiz');
+        const submitBtn = document.getElementById('submitBtn');
+        const feedbackDiv = document.getElementById('feedback');
+        const resultDiv = document.getElementById('result');
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                quizDiv.innerHTML = '';
+                submitBtn.style.display = 'none';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '¡Felicidades! Completaste el quiz correctamente. 🏆';
+                resultDiv.className = 'correct';
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            shuffle(q.options); // Mezcla las opciones para cada pregunta
+
+            let html = `<div class="question active">
+                <h3>${currentQuestion + 1}. ${q.question}</h3>`;
+            q.options.forEach((opt, index) => {
+                const letters = ['A', 'B', 'C'];
+                html += `<label><input type="radio" name="q${currentQuestion}" value="${index}"> ${letters[index]}. ${opt.text}</label>`;
+            });
+            html += `</div>`;
+            quizDiv.innerHTML = html;
+
+            // Habilitar botón al seleccionar opción
+            const radios = document.querySelectorAll(`input[name="q${currentQuestion}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    submitBtn.disabled = false;
+                });
+            });
+        }
+
+        function checkAnswer() {
+            const q = questions[currentQuestion];
+            const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (!selected) return;
+
+            const selectedIndex = parseInt(selected.value);
+            if (q.options[selectedIndex].correct) {
+                feedbackDiv.innerHTML = '¡Correcto! Avanzando...';
+                feedbackDiv.className = 'correct';
+                setTimeout(() => {
+                    feedbackDiv.innerHTML = '';
+                    currentQuestion++;
+                    submitBtn.disabled = true;
+                    loadQuestion();
+                }, 1000);
+            } else {
+                feedbackDiv.innerHTML = 'Incorrecto. Intenta de nuevo.';
+                feedbackDiv.className = 'incorrect';
+            }
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
