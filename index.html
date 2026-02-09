@@ -7,30 +7,31 @@
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
         h1 { text-align: center; color: #2c3e50; }
-        .quiz-container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
-        .question { margin-bottom: 25px; display: none; }
+        .quiz-container { max-width: 900px; margin: 0 auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.15); }
+        .question { margin-bottom: 30px; display: none; }
         .question.active { display: block; }
-        .question h3 { margin-bottom: 10px; color: #2980b9; }
-        label { display: block; margin: 8px 0; cursor: pointer; }
-        input[type="radio"] { margin-right: 10px; }
-        #result { margin-top: 30px; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: none; }
-        button { display: block; margin: 20px auto; padding: 12px 30px; background: #27ae60; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; }
+        .question h3 { margin-bottom: 15px; color: #2980b9; font-size: 1.2em; }
+        label { display: block; margin: 10px 0; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s; }
+        label:hover { background: #ecf0f1; }
+        input[type="radio"] { margin-right: 12px; }
+        #result { margin-top: 40px; padding: 20px; border-radius: 10px; font-weight: bold; text-align: center; display: none; font-size: 1.3em; }
+        button { display: block; margin: 30px auto; padding: 14px 40px; background: #27ae60; color: white; border: none; border-radius: 6px; font-size: 1.2em; cursor: pointer; }
         button:hover { background: #219653; }
         button:disabled { background: #bdc3c7; cursor: not-allowed; }
-        .correct { color: #27ae60; font-weight: bold; }
+        #feedback { margin-top: 15px; font-weight: bold; text-align: center; font-size: 1.1em; }
+        .correct { color: #27ae60; }
         .incorrect { color: #e74c3c; }
-        #feedback { margin-top: 10px; font-weight: bold; text-align: center; }
+        progress { width: 100%; height: 20px; margin-bottom: 20px; }
     </style>
 </head>
 <body>
 
     <div class="quiz-container">
-        <h1>Quiz de Enfermería Comunitaria y Familiar</h1>
-        <p style="text-align:center;">Responde cada pregunta correctamente para avanzar. ¡Éxitos en el repaso, Johan! 🩺</p>
+        <h1>Quiz Completo: Enfermería Comunitaria, Familiar y Sistema de Salud CR</h1>
+        <p style="text-align:center;">Responde correctamente para avanzar. ¡Éxitos en el repaso, Carolina! 🩺📚</p>
+        <progress id="progress" value="0" max="70"></progress>
 
-        <div id="quiz">
-            <!-- Las preguntas se generan dinámicamente en JS -->
-        </div>
+        <div id="quiz"></div>
 
         <button id="submitBtn" onclick="checkAnswer()" disabled>Verificar y Avanzar</button>
         <div id="feedback"></div>
@@ -39,6 +40,371 @@
 
     <script>
         const questions = [
+            // Preguntas 1-20: Sistema de Salud CCSS
+            {
+                question: "¿Cuál es la principal diferencia entre el rol del Ministerio de Salud y la CCSS tras la reforma?",
+                options: [
+                    { text: "Ambas instituciones tienen las mismas funciones curativas y preventivas de forma independiente.", correct: false },
+                    { text: "El Ministerio de Salud ejerce la rectoría y vigilancia, mientras que la CCSS se encarga de la prestación de los servicios de salud.", correct: true },
+                    { text: "La CCSS dicta las políticas nacionales de salud y el Ministerio administra los hospitales.", correct: false },
+                    { text: "El Ministerio de Salud se encarga solo de las zonas rurales y la CCSS de las zonas urbanas.", correct: false }
+                ]
+            },
+            {
+                question: "En el Modelo de Atención Integral, ¿en qué consiste el principio de Solidaridad?",
+                options: [
+                    { text: "En que el sistema debe cubrir a todos los ciudadanos sin importar su ubicación geográfica.", correct: false },
+                    { text: "En que cada persona contribuye económicamente según su nivel de ingresos para financiar la atención de todos.", correct: true },
+                    { text: "En la obligación de los hospitales de mayor complejidad de recibir a todos los pacientes directamente.", correct: false },
+                    { text: "En que cada persona debe pagar exactamente el costo de los medicamentos que consume.", correct: false }
+                ]
+            },
+            {
+                question: "Un paciente requiere una cirugía de alta complejidad y acceso a medicina nuclear. ¿En qué nivel de atención debe ser atendido?",
+                options: [
+                    { text: "Primer nivel de atención.", correct: false },
+                    { text: "Tercer nivel de atención.", correct: true },
+                    { text: "Segundo nivel de atención.", correct: false },
+                    { text: "Nivel administrativo central.", correct: false }
+                ]
+            },
+            {
+                question: "¿Qué caracteriza al 'Viejo Modelo' o Modelo de Atención Tradicional en comparación con el actual?",
+                options: [
+                    { text: "Concebía al individuo como un ente aislado, centrándose en la curación de enfermedades a nivel hospitalario.", correct: true },
+                    { text: "Se centraba en la prevención y promoción de la salud comunitaria.", correct: false },
+                    { text: "Utilizaba el expediente digital (EDUS) para coordinar la información.", correct: false },
+                    { text: "Fomentaba la participación y la toma de decisiones del paciente.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es la función principal de los EBAIS dentro del Sistema Nacional de Salud?",
+                options: [
+                    { text: "Constituir la oferta de servicios básicos integrales en el primer nivel de atención, enfocándose en la promoción y prevención.", correct: true },
+                    { text: "Administrar el financiamiento de los hospitales nacionales.", correct: false },
+                    { text: "Realizar cirugías de emergencia en centros comunales.", correct: false },
+                    { text: "Brindar servicios de subespecialidades como cardiología y neurología.", correct: false }
+                ]
+            },
+            {
+                question: "Cuando un paciente es enviado de un EBAIS a un Hospital Regional para una valoración por pediatría, ¿cómo se denomina este proceso?",
+                options: [
+                    { text: "Universalización.", correct: false },
+                    { text: "Referencia.", correct: true },
+                    { text: "Contrarreferencia.", correct: false },
+                    { text: "Integración de servicios.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es el objetivo principal del Instituto Nacional de Seguros (INS) dentro del Sector Salud?",
+                options: [
+                    { text: "Suministrar agua potable y alcantarillado sanitario.", correct: false },
+                    { text: "Ejercer la rectoría sobre todos los hospitales privados.", correct: false },
+                    { text: "Formar a los profesionales de enfermería del país.", correct: false },
+                    { text: "Proteger a la población trabajadora mediante el Régimen de Riesgos del Trabajo.", correct: true }
+                ]
+            },
+            {
+                question: "¿A qué se refiere el antecedente histórico del programa 'Hospital sin paredes'?",
+                options: [
+                    { text: "A la construcción de hospitales con diseños arquitectónicos abiertos.", correct: false },
+                    { text: "A la privatización de los servicios de hospitalización.", correct: false },
+                    { text: "A un enfoque que promueve brindar atención de salud fuera de los muros de las instituciones, colaborando con la comunidad.", correct: true },
+                    { text: "A la eliminación de las cercas perimetrales en los hospitales nacionales.", correct: false }
+                ]
+            },
+            {
+                question: "¿Qué importancia tiene el Análisis de Situación de Salud (ASIS) en el nuevo modelo?",
+                options: [
+                    { text: "Es el documento donde se anotan los signos vitales en el EDUS.", correct: false },
+                    { text: "Es el permiso que otorga el Ministerio de Salud a las farmacias.", correct: false },
+                    { text: "Permite a la comunidad participar en la determinación de sus necesidades y prioridades de salud.", correct: true },
+                    { text: "Sirve para calcular las cuotas que debe pagar cada patrono a la CCSS.", correct: false }
+                ]
+            },
+            {
+                question: "En la historia del sistema, ¿qué significó el proceso de 'traspaso de hospitales' ocurrido entre los años 70 y 80?",
+                options: [
+                    { text: "Que las infraestructuras a cargo del Ministerio de Salud pasaron a la CCSS, consolidándola como única prestadora pública.", correct: true },
+                    { text: "Que la CCSS entregó sus hospitales al Ministerio de Salud para que los administrara.", correct: false },
+                    { text: "Que los pacientes debían pagar por los servicios hospitalarios a partir de esa fecha.", correct: false },
+                    { text: "Que los hospitales privados pasaron a ser propiedad del Estado.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es la característica principal del 'Sistema de Medicina Mixta' en Costa Rica?",
+                options: [
+                    { text: "La CCSS compra servicios especializados como TAC o cirugías a clínicas privadas.", correct: false },
+                    { text: "El patrono paga al médico en sus propias instalaciones y la CCSS da los medicamentos.", correct: false },
+                    { text: "El asegurado paga la consulta privada de su preferencia y recibe medicamentos y exámenes por parte de la CCSS.", correct: true },
+                    { text: "Es una modalidad donde la Cruz Roja brinda atención hospitalaria gratuita.", correct: false }
+                ]
+            },
+            {
+                question: "En el primer nivel de atención, ¿quiénes conforman el 'Recurso Mínimo' de un EBAIS para una población de 3500-4000 habitantes?",
+                options: [
+                    { text: "Médico especialista, nutricionista y microbiólogo.", correct: false },
+                    { text: "Médico de familia, trabajador social y técnico de redes.", correct: false },
+                    { text: "Médico general, auxiliar de enfermería y asistente técnico de atención primaria (ATAP).", correct: false },
+                    { text: "Médico general, enfermera profesional y farmacéutico.", correct: true }
+                ]
+            },
+            {
+                question: "Según lo visto en clase, ¿qué población se considera 'Asegurada por el Estado'?",
+                options: [
+                    { text: "Exclusivamente los empleados públicos que trabajan para el Gobierno.", correct: false },
+                    { text: "Turistas y migrantes indocumentados con capacidad contributiva.", correct: false },
+                    { text: "Menores de edad, mujeres embarazadas no protegidas, indigentes y pensionados del régimen no contributivo.", correct: true },
+                    { text: "Todos los trabajadores independientes y voluntarios.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es la función del Seguro de Invalidez, Vejez y Muerte (IVM) administrado por la CCSS?",
+                options: [
+                    { text: "Brindar asistencia médica, quirúrgica y farmacéutica.", correct: false },
+                    { text: "Cubrir exclusivamente los accidentes de tránsito y riesgos laborales.", correct: false },
+                    { text: "Otorgar prestaciones económicas como pensiones por vejez, invalidez, orfandad y viudez.", correct: true },
+                    { text: "Financiar el suministro de agua segura a través del AyA.", correct: false }
+                ]
+            },
+            {
+                question: "Dentro del programa de 'Atención Integral de la Mujer' en el primer nivel, ¿cuál de las siguientes es una actividad específica?",
+                options: [
+                    { text: "Tratamiento de insuficiencia renal crónica mediante diálisis.", correct: false },
+                    { text: "Detección temprana de cáncer de cérvix y mamas, y atención pre y post natal.", correct: true },
+                    { text: "Atención odontológica especializada para ortodoncia.", correct: false },
+                    { text: "Cirugía plástica reconstructiva estética.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cómo se financia el Seguro de Enfermedad y Maternidad (SEM) de la CCSS?",
+                options: [
+                    { text: "Por medio de donaciones internacionales y préstamos del Banco Mundial.", correct: false },
+                    { text: "Mediante el pago directo de bolsillo que hace el paciente en el hospital.", correct: false },
+                    { text: "A través de una cotización tripartita: Empleadores, Trabajadores y Estado.", correct: true },
+                    { text: "Únicamente a través de los impuestos a los cigarrillos y licores.", correct: false }
+                ]
+            },
+            {
+                question: "¿Qué institución es la encargada de brindar prestaciones en casos de Accidentes Laborales y Accidentes de Tránsito?",
+                options: [
+                    { text: "El Instituto Nacional de Seguros (INS).", correct: true },
+                    { text: "El Instituto Mixto de Ayuda Social (IMAS).", correct: false },
+                    { text: "La Caja Costarricense de Seguro Social (CCSS).", correct: false },
+                    { text: "El Ministerio de Salud (MS).", correct: false }
+                ]
+            },
+            {
+                question: "En el contexto de los desafíos del siglo XXI, ¿a qué se refiere la 'Eficiencia en la gestión de recursos'?",
+                options: [
+                    { text: "Cobrar a todos los asegurados un monto extra por cada consulta recibida.", correct: false },
+                    { text: "Aumentar los días de hospitalización previos a una cirugía para mayor seguridad.", correct: false },
+                    { text: "Eliminar por completo los servicios de primer nivel para ahorrar dinero.", correct: false },
+                    { text: "Optimizar procesos como ingresar al paciente el mismo día de la cirugía.", correct: true }
+                ]
+            },
+            {
+                question: "¿Quién integra el 'Equipo de Apoyo' que complementa la labor de los EBAIS en un Área de Salud?",
+                options: [
+                    { text: "Trabajador social, nutricionista, odontólogo y farmacéutico.", correct: true },
+                    { text: "Solo médicos especialistas en cardiología y neurocirugía.", correct: false },
+                    { text: "Brigadas de voluntarios de la comunidad sin formación técnica.", correct: false },
+                    { text: "Personal de limpieza, vigilancia y cocina exclusivamente.", correct: false }
+                ]
+            },
+            {
+                question: "Según la Constitución Política y la Ley General de Salud, ¿qué es el SEM en Costa Rica?",
+                options: [
+                    { text: "Un bien privado que depende exclusivamente de la capacidad de pago del individuo.", correct: false },
+                    { text: "Un servicio opcional que las municipalidades pueden decidir si brindan o no.", correct: false },
+                    { text: "Un derecho irrenunciable de los trabajadores.", correct: true },
+                    { text: "Un privilegio que el Estado otorga únicamente a los ciudadanos nacidos en el país.", correct: false }
+                ]
+            },
+
+            // Preguntas 21-40: Historia y conceptos de enfermería comunitaria (Florence, Alma Ata, etc.)
+            {
+                question: "¿Qué término utilizó Florence Nightingale para diferenciar la enfermería hospitalaria de la comunitaria?",
+                options: [
+                    { text: "Primary nursing.", correct: false },
+                    { text: "Health nursing.", correct: false },
+                    { text: "Social nursing.", correct: false },
+                    { text: "Home nursing.", correct: true }
+                ]
+            },
+            {
+                question: "¿A qué se refería Nightingale cuando hablaba de un 'crimen social'?",
+                options: [
+                    { text: "A la mala formación de las enfermeras.", correct: false },
+                    { text: "Al hacinamiento en las cárceles.", correct: false },
+                    { text: "A la falta de hospitales modernos.", correct: false },
+                    { text: "A la incidencia de enfermedades prevenibles.", correct: true }
+                ]
+            },
+            {
+                question: "¿En qué año se celebró la Conferencia Internacional sobre Atención Primaria en Salud de Alma Ata?",
+                options: [
+                    { text: "1961.", correct: false },
+                    { text: "1978.", correct: true },
+                    { text: "1986.", correct: false },
+                    { text: "1974.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál fue el lema principal de la Declaración de Alma Ata?",
+                options: [
+                    { text: "Salud para todos en el año 2000.", correct: true },
+                    { text: "Hospitales para el mundo.", correct: false },
+                    { text: "Prevención es curación.", correct: false },
+                    { text: "Higiene y familia.", correct: false }
+                ]
+            },
+            {
+                question: "Según la Declaración de Alma Ata, ¿qué es la Atención Primaria de Salud (APS)?",
+                options: [
+                    { text: "Un servicio exclusivo para países desarrollados.", correct: false },
+                    { text: "La atención de emergencias en hospitales.", correct: false },
+                    { text: "La clave para conseguir el objetivo de salud para todos.", correct: true },
+                    { text: "Un programa solo para la clase obrera.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es la principal contribución de la Carta de Ottawa (1986)?",
+                options: [
+                    { text: "Eliminar la participación comunitaria.", correct: false },
+                    { text: "Establecer las bases de la Promoción de la Salud.", correct: true },
+                    { text: "Crear las vacunas contra el dengue.", correct: false },
+                    { text: "Definir los roles del médico cirujano.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál de las siguientes es una de las 5 estrategias de la Carta de Ottawa?",
+                options: [
+                    { text: "Reducción de la educación sanitaria.", correct: false },
+                    { text: "Privatización de los centros de salud.", correct: false },
+                    { text: "Reorientar los servicios sanitarios.", correct: true },
+                    { text: "Aumento de la tecnología hospitalaria.", correct: false }
+                ]
+            },
+            {
+                question: "¿Qué innovación introdujo la Declaración de Yakarta (1997)?",
+                options: [
+                    { text: "El enfoque único en la genética humana.", correct: false },
+                    { text: "El fin de la enfermería comunitaria.", correct: false },
+                    { text: "La participación del sector privado en la promoción de la salud.", correct: true },
+                    { text: "La exclusión de las ONG.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cómo se integra la enfermera en el primer nivel de atención en Costa Rica?",
+                options: [
+                    { text: "Limitándose únicamente a la aplicación de inyectables.", correct: false },
+                    { text: "Como parte fundamental de un grupo interdisciplinario (EBAIS).", correct: true },
+                    { text: "Trabajando exclusivamente de forma independiente sin otros profesionales.", correct: false },
+                    { text: "Como jefa administrativa de los hospitales nacionales.", correct: false }
+                ]
+            },
+            {
+                question: "Según la OMS (2002), ¿cuál es el objeto de cuidado de la enfermería comunitaria?",
+                options: [
+                    { text: "El individuo, la familia y la comunidad.", correct: true },
+                    { text: "Únicamente los niños y adultos mayores.", correct: false },
+                    { text: "Exclusivamente el entorno físico.", correct: false },
+                    { text: "Solo los pacientes con enfermedades crónicas.", correct: false }
+                ]
+            },
+            {
+                question: "Un programa de vacunación es un ejemplo de:",
+                options: [
+                    { text: "Intervención Preventiva Secundaria.", correct: false },
+                    { text: "Intervención Preventiva Terciaria.", correct: false },
+                    { text: "Intervención Preventiva Primaria.", correct: true },
+                    { text: "Tratamiento curativo paliativo.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es el objetivo de la Intervención Preventiva Secundaria (IPS)?",
+                options: [
+                    { text: "Rehabilitar físicamente al paciente.", correct: false },
+                    { text: "Eliminar por completo los virus del ambiente.", correct: false },
+                    { text: "Reducir la prevalencia deteniendo o retardando el progreso de una enfermedad.", correct: true },
+                    { text: "Educar sobre estilos de vida saludables.", correct: false }
+                ]
+            },
+            {
+                question: "En el rol de 'Administradora', ¿qué herramienta utiliza el equipo de salud para conocer las necesidades de la población?",
+                options: [
+                    { text: "La receta médica electrónica.", correct: false },
+                    { text: "El manual de procedimientos de oficina.", correct: false },
+                    { text: "El Análisis de la Situación Integral de Salud.", correct: true },
+                    { text: "El expediente clínico individual.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál de las siguientes es una actividad de la enfermera en el escenario educativo?",
+                options: [
+                    { text: "Realizar la limpieza de las aulas.", correct: false },
+                    { text: "Control y vigilancia de crecimiento y desarrollo en estudiantes.", correct: true },
+                    { text: "Vender alimentos en la soda escolar.", correct: false },
+                    { text: "Impartir clases de matemáticas y ciencias.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es una función del auxiliar de enfermería en la 'Preconsulta' del EBAIS?",
+                options: [
+                    { text: "Toma de signos vitales, peso, talla y cálculo de masa corporal.", correct: true },
+                    { text: "Realizar cirugías ambulatorias.", correct: false },
+                    { text: "Prescribir el tratamiento farmacológico.", correct: false },
+                    { text: "Diagnosticar enfermedades complejas.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cómo define la OMS actualmente el concepto de 'Salud'?",
+                options: [
+                    { text: "La capacidad de trabajar 8 horas diarias.", correct: false },
+                    { text: "Un estado de completo bienestar físico, mental y social.", correct: true },
+                    { text: "Simplemente la ausencia de afecciones.", correct: false },
+                    { text: "El éxito en los tratamientos hospitalarios.", correct: false }
+                ]
+            },
+            {
+                question: "¿Qué se entiende por 'Bienestar' según la Real Academia Española?",
+                options: [
+                    { text: "Tener mucho dinero ahorrado.", correct: false },
+                    { text: "No tener que ir nunca al médico.", correct: false },
+                    { text: "El conjunto de las cosas necesarias para vivir bien.", correct: true },
+                    { text: "Estar siempre feliz y sin problemas.", correct: false }
+                ]
+            },
+            {
+                question: "En el escenario COMUNITARIO, ¿qué implica la promoción de la participación social?",
+                options: [
+                    { text: "Dar regalos a las personas que no se enferman.", correct: false },
+                    { text: "Detección y capacitación de líderes, grupos comunales y ONG.", correct: true },
+                    { text: "Sustituir el trabajo de la enfermera por voluntarios.", correct: false },
+                    { text: "Obligar a la gente a ir a las reuniones del EBAIS.", correct: false }
+                ]
+            },
+            {
+                question: "Si una enfermera comunitaria identifica que una familia vive en una zona con mala disposición de residuos sólidos y falta de acceso a agua potable, ¿en qué categoría de determinantes de la salud se clasifican estos factores?",
+                options: [
+                    { text: "Determinantes ambientales.", correct: true },
+                    { text: "Determinantes biológicos.", correct: false },
+                    { text: "Determinantes de servicios de salud.", correct: false },
+                    { text: "Determinantes culturales.", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál es la razón principal por la que la enfermera comunitaria debe considerar a la comunidad como un sujeto activo con capacidad de cambiar su propio modo de vida?",
+                options: [
+                    { text: "Porque así la enfermera no necesita realizar el perfil epidemiológico.", correct: false },
+                    { text: "Porque la comunidad puede ser generadora de sus propias condiciones de vida y salud.", correct: true },
+                    { text: "Porque la comunidad es la única responsable de financiar los servicios médicos.", correct: false },
+                    { text: "Porque los miembros de la comunidad no tienen una identidad compartida.", correct: false }
+                ]
+            },
+
+            // Preguntas 41-70: Familia, APGAR, visitas, etc. (las 30 del segundo documento)
             {
                 question: "¿Cómo define la OMS a la familia en términos de su estructura y convivencia?",
                 options: [
@@ -58,96 +424,96 @@
             {
                 question: "Virginia Satir (1980) describe a los padres como:",
                 options: [
-                    { text: "Los observadores del sistema.", correct: false },
                     { text: "Los reguladores externos del sistema.", correct: false },
-                    { text: "Los arquitectos del sistema.", correct: true }
+                    { text: "Los arquitectos del sistema.", correct: true },
+                    { text: "Los observadores del sistema.", correct: false }
                 ]
             },
             {
                 question: "¿Por qué se dice que la familia es un 'sistema abierto'?",
                 options: [
+                    { text: "Porque puede verse afectada por acontecimientos externos y requiere adaptación al cambio.", correct: true },
                     { text: "Porque no tiene límites ni jerarquías definidas.", correct: false },
-                    { text: "Porque permite la entrada de nuevos miembros constantemente.", correct: false },
-                    { text: "Porque puede verse afectada por acontecimientos externos y requiere adaptación al cambio.", correct: true }
+                    { text: "Porque permite la entrada de nuevos miembros constantemente.", correct: false }
                 ]
             },
             {
                 question: "¿Qué autor mencionó en 1989 que la familia moldea el carácter de un modo que ninguna otra fuerza social puede hacerlo?",
                 options: [
-                    { text: "Gabriel Smilkstein.", correct: false },
                     { text: "Augusto Comte.", correct: false },
-                    { text: "Murray Bowen.", correct: true }
+                    { text: "Murray Bowen.", correct: true },
+                    { text: "Gabriel Smilkstein.", correct: false }
                 ]
             },
             {
                 question: "En la década de los 70's, ¿cuál era la edad de matrimonio permitida con aprobación de los padres?",
                 options: [
                     { text: "A partir de los 18 años.", correct: false },
-                    { text: "A partir de los 12 años.", correct: false },
-                    { text: "A partir de los 15 años.", correct: true }
+                    { text: "A partir de los 15 años.", correct: true },
+                    { text: "A partir de los 12 años.", correct: false }
                 ]
             },
             {
                 question: "¿En qué década el promedio de hijos bajó a 3 y aumentó el número de divorcios por la independencia de la mujer?",
                 options: [
                     { text: "90's.", correct: false },
-                    { text: "80's.", correct: false },
-                    { text: "70's.", correct: true }
+                    { text: "70's.", correct: true },
+                    { text: "80's.", correct: false }
                 ]
             },
             {
                 question: "¿Quién estableció en 1878 que la familia es la 'célula o unidad básica de la sociedad'?",
                 options: [
-                    { text: "Austin y Huberty.", correct: false },
                     { text: "Virginia Satir.", correct: false },
+                    { text: "Austin y Huberty.", correct: false },
                     { text: "Augusto Comte.", correct: true }
                 ]
             },
             {
                 question: "¿Cuál es el objetivo de la función de 'Reproductividad'?",
                 options: [
-                    { text: "Mantener el orden económico.", correct: false },
+                    { text: "Preservar la especie mediante procreación y planeación.", correct: true },
                     { text: "Educar a los hijos.", correct: false },
-                    { text: "Preservar la especie mediante procreación y planeación.", correct: true }
+                    { text: "Mantener el orden económico.", correct: false }
                 ]
             },
             {
                 question: "La función de 'Socialización de los hijos' tiene como fin último:",
                 options: [
-                    { text: "Que los hijos ayuden en las tareas del hogar.", correct: false },
                     { text: "Garantizar que los hijos cuiden a los padres en la vejez.", correct: false },
+                    { text: "Que los hijos ayuden en las tareas del hogar.", correct: false },
                     { text: "Brindar herramientas para integrarse de forma saludable en la sociedad.", correct: true }
                 ]
             },
             {
                 question: "¿Qué sucede en el sistema familiar cuando se incumplen los roles asignados?",
                 options: [
-                    { text: "El sistema se vuelve más flexible.", correct: false },
                     { text: "No ocurre ningún cambio significativo.", correct: false },
-                    { text: "El sistema se vuelve inestable.", correct: true }
+                    { text: "El sistema se vuelve inestable.", correct: true },
+                    { text: "El sistema se vuelve más flexible.", correct: false }
                 ]
             },
             {
                 question: "El subsistema conyugal debe fijar límites para protegerse de:",
                 options: [
-                    { text: "La influencia de los hijos.", correct: false },
                     { text: "La intervención del estado.", correct: false },
+                    { text: "La influencia de los hijos.", correct: false },
                     { text: "Las influencias de los sistemas familiares de donde provienen (familias de origen).", correct: true }
                 ]
             },
             {
                 question: "¿Cuál es la misión principal del subsistema parental?",
                 options: [
-                    { text: "Fomentar la competencia entre hermanos.", correct: false },
                     { text: "Mantener el romance en la pareja.", correct: false },
-                    { text: "Establecimiento de autoridad, jerarquías y crianza.", correct: true }
+                    { text: "Establecimiento de autoridad, jerarquías y crianza.", correct: true },
+                    { text: "Fomentar la competencia entre hermanos.", correct: false }
                 ]
             },
             {
                 question: "¿Qué tipo de familia está formada por la fusión de varias familias biparentales tras un divorcio?",
                 options: [
-                    { text: "Familia de acogida.", correct: false },
                     { text: "Familia extensa.", correct: false },
+                    { text: "Familia de acogida.", correct: false },
                     { text: "Familia reconstituida o compuesta.", correct: true }
                 ]
             },
@@ -170,113 +536,113 @@
             {
                 question: "¿Cuándo se considera que una familia es 'funcional'?",
                 options: [
-                    { text: "Cuando los padres tienen el control absoluto y rígido.", correct: false },
                     { text: "Cuando no tienen ningún problema o conflicto.", correct: false },
+                    { text: "Cuando los padres tienen el control absoluto y rígido.", correct: false },
                     { text: "Cuando atienden las necesidades de todos por igual y mantienen equilibrio emocional ante el cambio.", correct: true }
                 ]
             },
             {
                 question: "¿Quién diseñó el instrumento APGAR familiar en 1978?",
                 options: [
-                    { text: "Murray Bowen.", correct: false },
+                    { text: "Gabriel Smilkstein.", correct: true },
                     { text: "Virginia Satir.", correct: false },
-                    { text: "Gabriel Smilkstein.", correct: true }
+                    { text: "Murray Bowen.", correct: false }
                 ]
             },
             {
                 question: "En el APGAR de adultos, ¿qué puntaje indica una 'Disfunción Severa'?",
                 options: [
                     { text: "13-16 puntos.", correct: false },
-                    { text: "12-10 puntos.", correct: false },
-                    { text: "Menor o igual a 9 puntos.", correct: true }
+                    { text: "Menor o igual a 9 puntos.", correct: true },
+                    { text: "12-10 puntos.", correct: false }
                 ]
             },
             {
                 question: "¿A partir de qué edad es válido aplicar el APGAR familiar para niños según Austin y Huberty?",
                 options: [
                     { text: "12 años.", correct: false },
-                    { text: "5 años.", correct: false },
-                    { text: "8 años.", correct: true }
+                    { text: "8 años.", correct: true },
+                    { text: "5 años.", correct: false }
                 ]
             },
             {
                 question: "¿Cuánto tiempo dura aproximadamente una visita domiciliar?",
                 options: [
-                    { text: "10-15 minutos.", correct: false },
                     { text: "60-90 minutos.", correct: false },
-                    { text: "20-45 minutos.", correct: true }
+                    { text: "20-45 minutos.", correct: true },
+                    { text: "10-15 minutos.", correct: false }
                 ]
             },
             {
                 question: "¿Qué define a una visita domiciliar 'efectiva de primera vez en la vida'?",
                 options: [
-                    { text: "Es una visita donde no se encuentra a nadie en casa.", correct: false },
                     { text: "Se realiza una vez al año a familias conocidas.", correct: false },
-                    { text: "Requiere crear una ficha familiar nueva y tarda hasta 45 min.", correct: true }
+                    { text: "Requiere crear una ficha familiar nueva y tarda hasta 45 min.", correct: true },
+                    { text: "Es una visita donde no se encuentra a nadie en casa.", correct: false }
                 ]
             },
             {
                 question: "¿Cuáles son los tres tipos de riesgos que se consideran para clasificar la prioridad de una familia?",
                 options: [
+                    { text: "Biológicos, Ambientales y Socioeconómicos.", correct: true },
                     { text: "Educativos, Recreativos y Nutricionales.", correct: false },
-                    { text: "Genéticos, Laborales y Religiosos.", correct: false },
-                    { text: "Biológicos, Ambientales y Socioeconómicos.", correct: true }
+                    { text: "Genéticos, Laborales y Religiosos.", correct: false }
                 ]
             },
             {
                 question: "En la clasificación de prioridad, ¿qué puntaje define a una familia en 'Prioridad I'?",
                 options: [
-                    { text: "6 puntos.", correct: false },
+                    { text: "10 puntos.", correct: true },
                     { text: "3 puntos.", correct: false },
-                    { text: "10 puntos.", correct: true }
+                    { text: "6 puntos.", correct: false }
                 ]
             },
             {
                 question: "¿Cuál es la concentración de visitas anuales establecida para una familia clasificada en Prioridad II?",
                 options: [
-                    { text: "3 visitas anuales.", correct: false },
                     { text: "1 visita anual.", correct: false },
+                    { text: "3 visitas anuales.", correct: false },
                     { text: "2 visitas anuales.", correct: true }
                 ]
             },
             {
                 question: "Para la apertura de una Ficha Familiar, ¿cuál es el requisito indispensable si varias personas viven bajo el mismo techo?",
                 options: [
-                    { text: "Que tengan un vínculo de consanguinidad legal.", correct: false },
                     { text: "Que exista un jefe de hogar masculino.", correct: false },
+                    { text: "Que tengan un vínculo de consanguinidad legal.", correct: false },
                     { text: "Que compartan la misma cocina.", correct: true }
                 ]
             },
             {
                 question: "Si una familia se traslada fuera del sector atendido por el EBAIS, ¿por cuánto tiempo se conserva su ficha en el archivo pasivo?",
                 options: [
-                    { text: "1 año.", correct: false },
                     { text: "10 años.", correct: false },
-                    { text: "5 años.", correct: true }
+                    { text: "5 años.", correct: true },
+                    { text: "1 año.", correct: false }
                 ]
             },
             {
                 question: "¿Qué elemento distintivo se utiliza en la Ficha Familiar para identificar un establecimiento comercial?",
                 options: [
-                    { text: "Una ficha de color diferente.", correct: false },
                     { text: "Sello rojo de 'No Familiar'.", correct: false },
-                    { text: "Tape amarillo en el registro.", correct: true }
+                    { text: "Tape amarillo en el registro.", correct: true },
+                    { text: "Una ficha de color diferente.", correct: false }
                 ]
             },
             {
                 question: "¿Cuál es la función principal del Plan de Atención Familiar según lo expuesto?",
                 options: [
-                    { text: "Realizar un diagnóstico únicamente económico de la vivienda.", correct: false },
+                    { text: "Identificar problemas, establecer acuerdos y dar seguimiento con la familia.", correct: true },
                     { text: "Sustituir la atención médica hospitalaria por cuidados caseros.", correct: false },
-                    { text: "Identificar problemas, establecer acuerdos y dar seguimiento con la familia.", correct: true }
+                    { text: "Realizar un diagnóstico únicamente económico de la vivienda.", correct: false }
                 ]
             },
             {
                 question: "De acuerdo con el Comité de Expertos en Enfermería de la OMS, ¿en qué debe basarse la enfermería familiar?",
                 options: [
-                    { text: "En la transferencia de toda la responsabilidad al personal médico.", correct: false },
                     { text: "En la atención exclusiva de los individuos que presentan síntomas.", correct: false },
-                    { text: "En la concepción de la familia como una unidad de salud.", correct: true }
+                    { text: "En la concepción de la familia como una unidad de salud.", correct: true },
+                    { text: "En la transferencia de toda la responsabilidad al personal médico.", correct: false }
                 ]
             }
         ];
@@ -286,6 +652,7 @@
         const submitBtn = document.getElementById('submitBtn');
         const feedbackDiv = document.getElementById('feedback');
         const resultDiv = document.getElementById('result');
+        const progress = document.getElementById('progress');
 
         function shuffle(array) {
             for (let i = array.length - 1; i > 0; i--) {
@@ -299,30 +666,32 @@
                 quizDiv.innerHTML = '';
                 submitBtn.style.display = 'none';
                 resultDiv.style.display = 'block';
-                resultDiv.innerHTML = '¡Felicidades! Completaste el quiz correctamente. 🏆';
+                resultDiv.innerHTML = '¡Felicidades, Johan! Completaste todo el quiz correctamente. Eres un crack en Comunitaria y Familiar. 🏆🩺';
                 resultDiv.className = 'correct';
+                progress.value = questions.length;
                 return;
             }
 
             const q = questions[currentQuestion];
-            shuffle(q.options); // Mezcla las opciones para cada pregunta
+            shuffle(q.options); // Mezcla opciones
 
             let html = `<div class="question active">
                 <h3>${currentQuestion + 1}. ${q.question}</h3>`;
+            const letters = ['A', 'B', 'C', 'D'];
             q.options.forEach((opt, index) => {
-                const letters = ['A', 'B', 'C'];
                 html += `<label><input type="radio" name="q${currentQuestion}" value="${index}"> ${letters[index]}. ${opt.text}</label>`;
             });
             html += `</div>`;
             quizDiv.innerHTML = html;
 
-            // Habilitar botón al seleccionar opción
             const radios = document.querySelectorAll(`input[name="q${currentQuestion}"]`);
             radios.forEach(radio => {
                 radio.addEventListener('change', () => {
                     submitBtn.disabled = false;
                 });
             });
+
+            progress.value = currentQuestion;
         }
 
         function checkAnswer() {
@@ -332,14 +701,14 @@
 
             const selectedIndex = parseInt(selected.value);
             if (q.options[selectedIndex].correct) {
-                feedbackDiv.innerHTML = '¡Correcto! Avanzando...';
+                feedbackDiv.innerHTML = '¡Correcto! Avanzando a la siguiente...';
                 feedbackDiv.className = 'correct';
                 setTimeout(() => {
                     feedbackDiv.innerHTML = '';
                     currentQuestion++;
                     submitBtn.disabled = true;
                     loadQuestion();
-                }, 1000);
+                }, 1200);
             } else {
                 feedbackDiv.innerHTML = 'Incorrecto. Intenta de nuevo.';
                 feedbackDiv.className = 'incorrect';
